@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Keep it simple for the demo: every page is rendered fresh on each request.
+  cacheComponents: false,
 };
 
 export default nextConfig;
