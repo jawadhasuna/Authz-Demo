@@ -11,14 +11,32 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const order = getOrder(Number(id));
   if (!order) return <div className="card"><h1>🤷 Order not found</h1></div>;
 
-  // ---------------- THE IMPORTANT PART ----------------
-  // VULNERABLE: we trust the number in the URL and show the order.
-  // SECURE:     we check that the order BELONGS to the logged-in user.
+  // ╔═══════════════════════════════════════════════════════════════════════╗
+  // ║  👇 YEH HAI WOH JAGAH — IDOR ka check (Insecure Direct Object Ref.)   ║
+  // ║     Presentation Slide: "IDOR — vulnerable code vs fix"               ║
+  // ╚═══════════════════════════════════════════════════════════════════════╝
+  //
+  // ❌ BEFORE (vulnerable) — server ne poocha hi nahi "yeh order tumhara hai?"
+  //
+  //    return <OrderDetails order={order} />;   // ID URL se aayi, aur de di
+  //
+  // ✅ AFTER (fixed) — sirf aik `if`. Ownership check.
+  //
+  //    if (order.userId !== user.id) return <Forbidden />;
+  //
+  // 🧪 Is demo me dono ek saath hain, taake button se switch kar sakein:
+  //    isSecureMode() == false  ->  BEFORE wala behaviour (hack chalta hai)
+  //    isSecureMode() == true   ->  AFTER wala behaviour (403 Forbidden)
+  //
+  // ✏️ KHUD TRY KARO: neeche se `secure &&` hata do (yani `if (order.userId !== user.id)`)
+  //    to check hamesha chalega — website permanently secure ho jayegi.
+  //    Ya pora `if` block comment kar do -> website permanently vulnerable ho jayegi.
+  //
   const secure = await isSecureMode();
   if (secure && order.userId !== user.id) {
     return <Forbidden reason={`Order #${order.id} is not yours, ${user.name}.`} />;
   }
-  // ----------------------------------------------------
+  // ╚══════════════════════ IDOR check khatam ═══════════════════════════════╝
 
   const owner = getUser(order.userId);
   const stolen = order.userId !== user.id;

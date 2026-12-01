@@ -7,14 +7,31 @@ export default async function AdminPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
-  // ---------------- THE IMPORTANT PART ----------------
-  // VULNERABLE: anyone who knows the URL /admin can open it.
-  // SECURE:     only users with role === "admin" may enter.
+  // ╔═══════════════════════════════════════════════════════════════════════╗
+  // ║  👇 YEH HAI WOH JAGAH — RBAC ka check (Role-Based Access Control)     ║
+  // ║     Presentation Slide: "RBAC — role check on the server"             ║
+  // ╚═══════════════════════════════════════════════════════════════════════╝
+  //
+  // ❌ BEFORE (vulnerable) — koi bhi banda /admin type kar ke andar aa gaya.
+  //
+  //    (yahan kuch bhi nahi tha — bas page render ho jata tha)
+  //
+  // ✅ AFTER (fixed) — sirf aik `if`. Role check.
+  //
+  //    if (user.role !== "admin") return <Forbidden />;
+  //
+  // 🧠 Note: header me "Admin" link dikhai de raha hai — aur yahi point hai.
+  //    Link chupana security NAHI hai. Link hata bhi dein, URL mojood rehta hai.
+  //    Rok sirf is `if` se lagti hai, menu se nahi.
+  //
+  // ✏️ KHUD TRY KARO: neeche se `secure &&` hata do -> admin panel hamesha
+  //    sirf Boss ke liye khulega. Ya pora `if` comment kar do -> Ali bhi ghus jayega.
+  //
   const secure = await isSecureMode();
   if (secure && user.role !== "admin") {
     return <Forbidden reason={`${user.name}, you are a "${user.role}", not an admin.`} />;
   }
-  // ----------------------------------------------------
+  // ╚══════════════════════ RBAC check khatam ═══════════════════════════════╝
 
   const intruder = user.role !== "admin";
 

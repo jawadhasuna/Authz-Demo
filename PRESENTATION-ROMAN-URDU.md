@@ -1,0 +1,102 @@
+# 🍕 Pizza Palace — Presentation Guide (Roman Urdu)
+
+Deck: **`Pizza-Palace-Authorisation-FULL.pptx`** — 27 slides.
+Har slide ke **speaker notes** me poora script likha hai (kya bolna hai, kahan rukna hai, agar demo bigre to kya karna hai). PowerPoint me neeche "Click to add notes" wala hissa, ya **View → Notes Page**.
+
+> Agar presentation ke beech me kuch bhool jao — notes khol lo, sab wahan likha hai.
+
+---
+
+## 1. Kal subah ka setup (5 minute)
+
+```powershell
+cd "$HOME\Documents\Authz-Demo"; npm run dev
+```
+
+Phir browser me: `http://localhost:3000` → **Ali** se login → header ka button **laal 🔓 VULNERABLE MODE** hona chahiye.
+
+Agar laptop ya internet ka masla ho, to Vercel wala live link use karo (Appendix C slide par likha hai).
+
+---
+
+## 2. Kis ne kya present karna hai
+
+| Presenter | Slides | Topic | Waqt |
+|---|---|---|---|
+| **1** | 1 – 9 | Kyun zaroori hai, nuksan, Authn vs Authz, OWASP #1, setup | ~6 min |
+| **2** | 10 – 15 | IDOR — live hack, code, fix, live fix | ~6 min |
+| **3** | 16 – 24 | RBAC — live hack, fix, developer slides, asli cases, takeaway | ~7 min |
+| — | 25 – 27 | Appendix — present **nahi** karna, sirf reference | — |
+
+**Slide 23** par aik 20-second ki **animation** hai. Woh **Slide Show mode (F5)** me khud chalti hai. Edit mode me nahi chalti — ghabrana nahi.
+
+---
+
+## 3. Slide-by-slide (aik line har slide)
+
+### Presenter 1
+1. **Title** — "Tum kaun ho, aur tumhein kya dekhne ki ijazat hai?"
+2. **Roadmap** — teen hisse, teen presenters
+3. **Kyun zaroori hai** — data sab ka aik jagah hota hai; deewar sirf code me hoti hai
+4. **Kya nuksan** — privacy, paisa, data delete, company ka jurmana
+5. **Authn vs Authz** — *"Login ho jana, ijazat mil jana NAHI hai."*
+6. **Broken Access Control = OWASP #1** — hostel wali misaal
+7. **Do shaklein** — Horizontal (IDOR) aur Vertical (RBAC)
+8. **Meet Pizza Palace** — LIVE: home, login, teen users
+9. **Fake database** — *Order 1 = Ali ka, Order 2 = Sara ka* (yeh zaroor bolna)
+
+### Presenter 2
+10. **IDOR kya hai** — ID URL me padi hai, badlo, doosre ka samaan
+11. **LIVE HACK** 😈 — `/orders/1` → `/orders/2` → Sara ka secret note
+12. **Vulnerable code** — server ke paas dono cheezein thein, compare nahi kiya
+13. **Fix: aik `if`** — *"Mushkil kaam yaad rakhna hai, likhna nahi."*
+14. **LIVE FIX** ✅ — button → **F5** → 403 → phir `/orders/1` theek chalta hai
+15. **UUID fix nahi hai** — optional slide, agar koi poochay
+
+### Presenter 3
+16. **RBAC** — har user ka role, har page ka zaroori role
+17. **LIVE HACK 2** 😈 — Ali `/admin` type kar ke andar
+18. **Fix: role check** — phir SECURE + F5 → 403, phir Boss se login → khul gaya
+19. **Check kahan likhte hain** — server par, shared helper, deny by default
+20. **Sirf pages nahi** — API, delete, BOLA / BFLA
+21. **Asli duniya** — Facebook, First American (88 crore), Peloton
+22. **Developer checklist** — optional
+23. **Animation** — 20 second ka recap, chalne do
+24. **Takeaway** — *"Never trust the URL. Check on the server. Every single time."*
+
+### Appendix (present nahi karna)
+25. Mushkil sawalon ke jawab
+26. Demo cheat sheet (print kar lo)
+27. Code aur live link
+
+---
+
+## 4. Teen cheezein jo bhoolni nahi
+
+1. **Button dabane ke baad hamesha F5.** Warna page purana dikhta rahega aur demo "fail" lagega.
+2. **Slide 14 ka Step 4 aur Slide 18 ka Step 2 mat chhodna.** Yani fix ke baad yeh dikhana ke Ali ko apna order, aur Boss ko admin panel, **phir bhi theek milta hai**. Isi se sabit hota hai ke security ne website kharab nahi ki.
+3. **Slide 17 par `/admin` link par click mat karna — URL TYPE karna.** Header me link dikh raha hai; notes me likha hai ke is ke baare me kya bolna hai.
+
+---
+
+## 5. Demo cheat sheet
+
+| Step | Mode | Login | URL | Kya dikhega |
+|---|---|---|---|---|
+| IDOR hack | 🔓 VULNERABLE | Ali | `/orders/2` | Sara ka order + laal banner |
+| IDOR fixed | 🔒 SECURE | Ali | `/orders/2` | 403 Forbidden |
+| Apna order | 🔒 SECURE | Ali | `/orders/1` | Theek khulta hai ✅ |
+| RBAC hack | 🔓 VULNERABLE | Ali | `/admin` | Admin panel + laal banner |
+| RBAC fixed | 🔒 SECURE | Ali | `/admin` | 403 Forbidden |
+| Admin OK | 🔒 SECURE | Boss | `/admin` | Admin panel, banner nahi ✅ |
+
+---
+
+## 6. Code me do important jagahein
+
+Dono files me **BEFORE / AFTER** comments andar likhe hain, saath me "KHUD TRY KARO" wali line:
+
+- [`app/orders/[id]/page.tsx`](app/orders/%5Bid%5D/page.tsx) — IDOR ka ownership check
+- [`app/admin/page.tsx`](app/admin/page.tsx) — RBAC ka role check
+
+GitHub par in files ko edit kar ke save karoge to Vercel khud dobara deploy kar dega — live site par farq ~1 minute me nazar aa jata hai.
