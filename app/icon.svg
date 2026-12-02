@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Pizza Palace — ek pizza slice -->
+  <!-- crust -->
+  <path d="M32 58 L3.9 10.7 A55 55 0 0 1 60.1 10.7 Z"
+        fill="#C97B2E" stroke="#8A4C14" stroke-width="3" stroke-linejoin="round"/>
+  <!-- crust highlight -->
+  <path d="M5.2 12.8 A52.5 52.5 0 0 1 58.8 12.8"
+        fill="none" stroke="#E29A45" stroke-width="3"/>
+  <!-- cheese -->
+  <path d="M32 58 L7 15.9 A49 49 0 0 1 57 15.9 Z"
+        fill="#FFC246" stroke="#B8762B" stroke-width="2" stroke-linejoin="round"/>
+  <!-- pepperoni -->
+  <circle cx="32" cy="22" r="6" fill="#D6342A"/>
+  <circle cx="19" cy="31" r="5" fill="#D6342A"/>
+  <circle cx="44" cy="32" r="5" fill="#D6342A"/>
+  <circle cx="31" cy="42" r="4.5" fill="#D6342A"/>
+</svg>
