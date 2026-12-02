@@ -49,7 +49,8 @@ Agar laptop ka masla ho, to live link kholo: **https://authzdemo.vercel.app** (A
 2. **Roadmap** — teen hisse, teen presenters
 3. **Kyun zaroori hai** — data sab ka aik jagah hota hai; deewar sirf code me hoti hai
 4. **Kya nuksan** — privacy, paisa, data delete, company ka jurmana
-5. **Authn vs Authz** — *"Login ho jana, ijazat mil jana NAHI hai."*
+5. **Authn vs Authz** — *"Login ho jana, ijazat mil jana NAHI hai."*  
+   Yahan password wali baat bolni hai: *"Ali ka password `ali123` bilkul sahi hai — phir bhi thori der me wohi Ali, Sara ka order khol lega. Masla password ka nahi, authorisation ka hai."*
 6. **Broken Access Control = OWASP #1** — hostel wali misaal
 7. **Do shaklein** — Horizontal (IDOR) aur Vertical (RBAC)
 8. **Meet Pizza Palace** — LIVE: home, login, teen users
