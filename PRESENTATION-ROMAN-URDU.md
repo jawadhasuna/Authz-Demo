@@ -1,6 +1,6 @@
 # 🍕 Pizza Palace — Presentation Guide (Roman Urdu)
 
-Deck: **`Pizza-Palace-Authorisation-FULL.pptx`** — 27 slides.
+Deck: **`Pizza-Palace-Authorisation-FINAL.pptx`** — 28 slides.
 Har slide ke **speaker notes** me poora script likha hai (kya bolna hai, kahan rukna hai, agar demo bigre to kya karna hai). PowerPoint me neeche "Click to add notes" wala hissa, ya **View → Notes Page**.
 
 > Agar presentation ke beech me kuch bhool jao — notes khol lo, sab wahan likha hai.
@@ -38,6 +38,7 @@ Folder: `public/videos/`
 | `1-website-kaise-chalti-hai.mp4` | Client, server, request, response, website ki 3 layers, status codes | ~1 min 45 sec |
 | `2-api-key-aur-security.mp4` | API, API key, teen gates, data leak (IDOR), fix, role check, check server par kyun | ~2 min |
 
+Yeh videos **deck ke andar nahi hain** — alag files hain. Slide Show se Alt+Tab kar ke chala lo.
 **Kab chalani hain:** Video 1 bilkul shuru me (Slide 2 ke baad). Video 2 Slide 7 ke baad, live demo se pehle.
 Dono me awaaz nahi hai — presenter saath saath bolta jaye. Har scene ke neeche caption likha hota hai, wohi parh do.
 
@@ -49,10 +50,10 @@ Dono me awaaz nahi hai — presenter saath saath bolta jaye. Har scene ke neeche
 |---|---|---|---|
 | **1** | 1 – 9 | Kyun zaroori hai, nuksan, Authn vs Authz, OWASP #1, setup | ~6 min |
 | **2** | 10 – 15 | IDOR — live hack, code, fix, live fix | ~6 min |
-| **3** | 16 – 24 | RBAC — live hack, fix, developer slides, asli cases, takeaway | ~7 min |
-| — | 25 – 27 | Appendix — present **nahi** karna, sirf reference | — |
+| **3** | 16 – 25 | RBAC — live hack, fix, developer slides, asli cases, takeaway | ~7 min |
+| — | 26 – 28 | Appendix — present **nahi** karna, sirf reference | — |
 
-**Slide 23** par aik 20-second ki **animation** hai. Woh **Slide Show mode (F5)** me khud chalti hai. Edit mode me nahi chalti — ghabrana nahi.
+**Slide 23 aur 24** par do **animations** hain — 23 par IDOR (20 second), 24 par RBAC (23 second). Dono **Slide Show mode (F5)** me khud chalti hain. Edit mode me nahi chalti — ghabrana nahi.
 
 ---
 
@@ -86,13 +87,14 @@ Dono me awaaz nahi hai — presenter saath saath bolta jaye. Har scene ke neeche
 20. **Sirf pages nahi** — API, delete, BOLA / BFLA
 21. **Asli duniya** — Facebook, First American (88 crore), Peloton
 22. **Developer checklist** — optional
-23. **Animation** — 20 second ka recap, chalne do
-24. **Takeaway** — *"Never trust the URL. Check on the server. Every single time."*
+23. **IDOR animation** — 20 second ka recap, chalne do
+24. **RBAC animation** — 23 second: Ali `/admin` likhta hai → panel khul gaya → role check → 403 → Boss ke liye phir bhi khulta hai
+25. **Takeaway** — *"Never trust the URL. Check on the server. Every single time."*
 
 ### Appendix (present nahi karna)
-25. Mushkil sawalon ke jawab
-26. Demo cheat sheet (print kar lo)
-27. Code aur live link
+26. Mushkil sawalon ke jawab
+27. Demo cheat sheet (print kar lo)
+28. Code aur live link
 
 ---
 
