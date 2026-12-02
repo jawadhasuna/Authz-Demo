@@ -7,6 +7,9 @@ export type User = {
   name: string;
   emoji: string;
   role: Role;
+  // AUTHENTICATION ke liye. Asli app me yahan plain password NAHI hota --
+  // sirf uska hash (bcrypt / argon2) rakha jata hai. Yeh demo hai, isliye saada.
+  password: string;
 };
 
 export type Order = {
@@ -18,9 +21,9 @@ export type Order = {
 };
 
 export const users: User[] = [
-  { id: 1, name: "Ali", emoji: "🧑‍💻", role: "user" },
-  { id: 2, name: "Sara", emoji: "👩‍🎨", role: "user" },
-  { id: 3, name: "Boss", emoji: "🕴️", role: "admin" },
+  { id: 1, name: "Ali", emoji: "🧑‍💻", role: "user", password: "ali123" },
+  { id: 2, name: "Sara", emoji: "👩‍🎨", role: "user", password: "sara123" },
+  { id: 3, name: "Boss", emoji: "🕴️", role: "admin", password: "boss123" },
 ];
 
 export const orders: Order[] = [

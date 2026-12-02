@@ -12,7 +12,10 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 and log in as **Ali** (user), **Sara** (user) or **Boss** (admin). No passwords, no database.
+Open http://localhost:3000 and log in as **Ali** (`ali123`), **Sara** (`sara123`) or **Boss** (`boss123`).
+The passwords are printed on the login page. They are **authentication** only -- proving who you are
+says nothing about what you are allowed to see, which is the whole point of this demo.
+No database: everything lives in `lib/data.ts`.
 
 ## The two demos
 

@@ -15,7 +15,17 @@ cd "$HOME\Documents\Authz-Demo"; npm run dev
 
 Phir browser me: `http://localhost:3000` → **Ali** se login → header ka button **laal 🔓 VULNERABLE MODE** hona chahiye.
 
-Agar laptop ya internet ka masla ho, to Vercel wala live link use karo (Appendix C slide par likha hai).
+**Login passwords** (login page par bhi likhe hain, bhoolne ka dar nahi):
+
+| User | Password |
+|---|---|
+| Ali | `ali123` |
+| Sara | `sara123` |
+| Boss | `boss123` |
+
+> Password = **Authentication** (“tum kaun ho”). Yeh theek kaam karta hai. Presentation ka maqsad **Authorisation** hai (“tumhein kya dekhne ki ijazat hai”) — aur wohi toota hua hai.
+
+Agar laptop ka masla ho, to live link kholo: **https://authzdemo.vercel.app** (Appendix C slide par bhi likha hai).
 
 ---
 

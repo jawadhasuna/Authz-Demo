@@ -3,7 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "Pizza Palace — Authorisation Demo",
+  title: "Pizza Palace",
   description: "IDOR and RBAC, broken and fixed",
 };
 

@@ -62,3 +62,25 @@ h1 { margin-top: 0; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #fed7aa; }
 th { background: #fff7ed; }
+
+/* ---- Login cards (password = AUTHENTICATION) ---- */
+.login {
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  width: 200px; padding: 1.2rem 1rem;
+  background: #fff7ed; border: 2px solid #fed7aa; border-radius: 18px;
+}
+.login.failed { border-color: #dc2626; background: #fef2f2; }
+.login .emoji { font-size: 3rem; line-height: 1; }
+.login .name { font-weight: 800; font-size: 1.25rem; }
+.login input[type="password"] {
+  font: inherit; width: 100%; text-align: center; color: #1f1300;
+  padding: .5rem .8rem; background: #fff;
+  border: 2px solid #fed7aa; border-radius: 999px;
+}
+.login input[type="password"]:focus { outline: none; border-color: #f97316; }
+.login button { width: 100%; justify-content: center; }
+.pw-error { color: #dc2626; font-weight: 800; font-size: .9rem; }
+.pw-hint {
+  font-family: monospace; font-size: .78rem; color: #9a3412;
+  background: #fff; border: 1px dashed #fed7aa; border-radius: 6px; padding: .15rem .5rem;
+}
