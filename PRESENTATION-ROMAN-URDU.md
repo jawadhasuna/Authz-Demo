@@ -1,6 +1,6 @@
 # 🍕 Pizza Palace — Presentation Guide (Roman Urdu)
 
-Deck: **`Pizza-Palace-Authorisation-FINAL.pptx`** — 28 slides.
+Deck: **`Pizza-Palace-Authorisation-FULL.pptx`** — 28 slides.
 Har slide ke **speaker notes** me poora script likha hai (kya bolna hai, kahan rukna hai, agar demo bigre to kya karna hai). PowerPoint me neeche "Click to add notes" wala hissa, ya **View → Notes Page**.
 
 > Agar presentation ke beech me kuch bhool jao — notes khol lo, sab wahan likha hai.
