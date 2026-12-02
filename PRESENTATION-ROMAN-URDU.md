@@ -29,6 +29,20 @@ Agar laptop ka masla ho, to live link kholo: **https://authzdemo.vercel.app** (A
 
 ---
 
+## Do concept videos (class ko pehle yeh dikhao)
+
+Folder: `public/videos/`
+
+| Video | Kya dikhati hai | Lambai |
+|---|---|---|
+| `1-website-kaise-chalti-hai.mp4` | Client, server, request, response, website ki 3 layers, status codes | ~1 min 45 sec |
+| `2-api-key-aur-security.mp4` | API, API key, teen gates, data leak (IDOR), fix, role check, check server par kyun | ~2 min |
+
+**Kab chalani hain:** Video 1 bilkul shuru me (Slide 2 ke baad). Video 2 Slide 7 ke baad, live demo se pehle.
+Dono me awaaz nahi hai — presenter saath saath bolta jaye. Har scene ke neeche caption likha hota hai, wohi parh do.
+
+---
+
 ## 2. Kis ne kya present karna hai
 
 | Presenter | Slides | Topic | Waqt |
